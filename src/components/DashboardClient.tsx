@@ -275,9 +275,11 @@ export default {
       <aside className="hidden w-64 flex-col border-r border-slate-200 bg-white md:flex">
         <div className="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
-              <Mail className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="TempGo Logo"
+              className="h-8 w-auto object-contain"
+            />
             <div>
               <p className="text-sm font-bold leading-tight text-slate-900">
                 TempGo

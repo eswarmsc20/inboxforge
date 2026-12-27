@@ -16,9 +16,11 @@ export default function LegalLayout({
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2 font-bold text-slate-900">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <Mail className="h-4 w-4" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="TempGo Logo"
+              className="h-7 w-auto object-contain"
+            />
             TempGo
           </Link>
           <Link

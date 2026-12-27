@@ -63,9 +63,11 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
       <Link href="/" className="mb-8 flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
-          <Mail className="h-5 w-5" />
-        </div>
+        <img
+          src="/logo.png"
+          alt="TempGo Logo"
+          className="h-10 w-auto object-contain"
+        />
         <span className="text-xl font-bold tracking-tight text-slate-900">
           TempGo
         </span>

@@ -18,9 +18,11 @@ export default function HomePage() {
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#111827] text-white shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-slate-950 shadow-sm">
-              <Mail className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="TempGo Logo"
+              className="h-9 w-auto object-contain"
+            />
             <div>
               <span className="text-lg font-bold tracking-tight text-white">
                 TempGo
