@@ -62,7 +62,7 @@ function timeAgo(iso: string): string {
 export default function DashboardClient() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<ActiveTab>("inboxes");
-  const [domain, setDomain] = useState("inboxforge.io");
+  const [domain, setDomain] = useState("tempgo.app");
   const [apiKey, setApiKey] = useState("");
   const [plan, setPlan] = useState("free");
   const [storageMode, setStorageMode] = useState<"local" | "supabase">("local");
@@ -193,7 +193,7 @@ export default function DashboardClient() {
         from: "security@cloudbuilder.io",
         fromName: "CloudBuilder QA",
         subject: `Confirm login — OTP ${randomCode}`,
-        textBody: `Hi Developer,\n\nYour one-time passcode is ${randomCode}.\n\nReceived via InboxForge Webhook.`,
+        textBody: `Hi Developer,\n\nYour one-time passcode is ${randomCode}.\n\nReceived via TempGo Webhook.`,
       },
     ];
     const pick = samples[Math.floor(Math.random() * samples.length)];
@@ -238,11 +238,11 @@ export default function DashboardClient() {
     }
   };
 
-  const cloudflareWorkerSnippet = `// Cloudflare Email Worker -> Forward inbound email to InboxForge
+  const cloudflareWorkerSnippet = `// Cloudflare Email Worker -> Forward inbound email to TempGo
 export default {
   async email(message, env) {
     const rawText = await new Response(message.raw).text();
-    await fetch("https://YOUR_DOMAIN.com/api/webhook/inbound", {
+    await fetch("https://tempgo.app/api/webhook/inbound", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -260,8 +260,8 @@ export default {
 
   const mcpConfigSnippet = `{
   "mcpServers": {
-    "inboxforge": {
-      "url": "http://localhost:3000/api/mcp",
+    "tempgo": {
+      "url": "https://tempgo.app/api/mcp",
       "headers": {
         "Authorization": "Bearer ${apiKey || "YOUR_API_KEY"}"
       }
@@ -280,7 +280,7 @@ export default {
             </div>
             <div>
               <p className="text-sm font-bold leading-tight text-slate-900">
-                InboxForge
+                TempGo
               </p>
               <p className="text-[11px] font-semibold tracking-wider text-slate-400">
                 DASHBOARD
@@ -760,7 +760,7 @@ export default {
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   Deploy this free Cloudflare Worker on your custom domain to
-                  deliver real incoming emails straight into InboxForge:
+                  deliver real incoming emails straight into TempGo:
                 </p>
                 <pre className="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">
                   {cloudflareWorkerSnippet}
@@ -796,7 +796,7 @@ export default {
                     },
                     {
                       name: "create_inbox",
-                      desc: "Provisions a new @inboxforge.io alias",
+                      desc: "Provisions a new @tempgo.app alias",
                     },
                     {
                       name: "get_latest_otp",
@@ -852,7 +852,7 @@ export default {
               </h2>
               <p className="mt-2 text-sm text-slate-600">
                 You are currently on the <strong>Starter ($0/mo)</strong> plan.
-                Because InboxForge is a 100% receive-only developer &amp; QA
+                Because TempGo is a 100% receive-only developer &amp; QA
                 testing tool, it is compatible with standard global payment
                 processors like <strong>Lemon Squeezy, Paddle, Stripe</strong>,
                 and <strong>Razorpay</strong>.

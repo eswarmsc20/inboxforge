@@ -8,7 +8,7 @@ export default function PrivacyPage() {
           1. Minimal Data Collection
         </h2>
         <p className="mt-2">
-          InboxForge is built on data minimization. We collect only the minimum
+          TempGo is built on data minimization. We collect only the minimum
           account information necessary to operate your workspace, issue API
           keys, and prevent abuse. We never sell, rent, or trade user data to
           third-party data brokers.
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           2. Automatic 7-Day Email Deletion
         </h2>
         <p className="mt-2">
-          All incoming emails and extracted OTP codes stored in InboxForge are
+          All incoming emails and extracted OTP codes stored in TempGo are
           automatically and permanently purged after 7 days. You may also delete
           any inbox and its associated messages manually at any time from your
           dashboard.

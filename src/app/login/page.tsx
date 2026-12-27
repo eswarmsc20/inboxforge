@@ -67,7 +67,7 @@ export default function LoginPage() {
           <Mail className="h-5 w-5" />
         </div>
         <span className="text-xl font-bold tracking-tight text-slate-900">
-          InboxForge
+          TempGo
         </span>
       </Link>
 

@@ -19,7 +19,7 @@ export default function LegalLayout({
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">
               <Mail className="h-4 w-4" />
             </div>
-            InboxForge
+            TempGo
           </Link>
           <Link
             href="/"

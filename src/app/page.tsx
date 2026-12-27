@@ -23,7 +23,7 @@ export default function HomePage() {
             </div>
             <div>
               <span className="text-lg font-bold tracking-tight text-slate-900">
-                InboxForge
+                TempGo
               </span>
               <span className="ml-2 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
                 API + MCP
@@ -73,7 +73,7 @@ export default function HomePage() {
             </div>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
               Your private{" "}
-              <span className="text-blue-600">@inboxforge.io</span> inbox for QA
+              <span className="text-blue-600">@tempgo.app</span> inbox for QA
               &amp; AI agents
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">
@@ -127,7 +127,7 @@ export default function HomePage() {
                     Your private address
                   </p>
                   <p className="font-mono text-sm font-bold text-slate-900">
-                    qa-sandbox@inboxforge.io
+                    qa-sandbox@tempgo.app
                   </p>
                 </div>
               </div>
@@ -276,7 +276,7 @@ export default function HomePage() {
               {
                 step: "1",
                 title: "Claim your address",
-                desc: "Pick any custom prefix (e.g. qa-login@inboxforge.io) and your private inbox goes live instantly.",
+                desc: "Pick any custom prefix (e.g. qa-login@tempgo.app) and your private inbox goes live instantly.",
               },
               {
                 step: "2",
@@ -450,7 +450,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-slate-600">
             <Lock className="h-4 w-4 text-blue-600" />
-            <span>© {new Date().getFullYear()} InboxForge. Receive-only privacy infrastructure.</span>
+            <span>© {new Date().getFullYear()} TempGo. Receive-only privacy infrastructure.</span>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-sm text-slate-600">
             <Link href="/legal/terms" className="hover:text-slate-900">

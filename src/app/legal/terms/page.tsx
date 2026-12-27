@@ -7,7 +7,7 @@ export default function TermsPage() {
         <h2 className="text-base font-bold text-slate-900">1. Eligibility</h2>
         <p className="mt-2">
           You must be at least 18 years old and legally able to enter into a
-          binding contract to use InboxForge. By creating an inbox or using our
+          binding contract to use TempGo. By creating an inbox or using our
           API/MCP endpoints, you agree to these Terms and our Acceptable Use
           Policy.
         </p>
@@ -18,7 +18,7 @@ export default function TermsPage() {
           2. Nature of the Service
         </h2>
         <p className="mt-2">
-          InboxForge provides receive-only private email inboxes designed for
+          TempGo provides receive-only private email inboxes designed for
           software QA testing, developer automation, AI agent workflows, and
           personal inbox privacy. We do not offer outbound email sending (SMTP),
           and claiming an alias grants temporary access rather than permanent
@@ -43,9 +43,9 @@ export default function TermsPage() {
           4. Limitation of Liability
         </h2>
         <p className="mt-2">
-          InboxForge is provided &ldquo;as is&rdquo; without warranties of
+          TempGo is provided &ldquo;as is&rdquo; without warranties of
           uninterrupted delivery. Because messages are automatically deleted
-          after 7 days, you must not rely on InboxForge as a permanent archive
+          after 7 days, you must not rely on TempGo as a permanent archive
           for critical legal or financial records.
         </p>
       </section>

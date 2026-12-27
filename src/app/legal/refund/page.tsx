@@ -8,7 +8,7 @@ export default function RefundPage() {
           1. 14-Day Unused Subscription Refund
         </h2>
         <p className="mt-2">
-          If you purchase a paid InboxForge plan (Pro or Team) and have not used
+          If you purchase a paid TempGo plan (Pro or Team) and have not used
           paid API/MCP quota or custom domain features, you may request a full
           refund within 14 calendar days of your initial payment.
         </p>

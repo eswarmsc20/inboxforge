@@ -9,7 +9,8 @@ import {
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-const DEFAULT_DOMAIN = process.env.INBOX_DOMAIN || "inboxforge.io";
+const DEFAULT_DOMAIN = process.env.INBOX_DOMAIN || "tempgo.app";
+const FREE_PLAN_MAX_INBOXES = 3;
 
 export async function GET() {
   if (!isSupabaseConfigured()) {
@@ -108,6 +109,24 @@ export async function POST(req: NextRequest) {
     const check = validateAlias(alias);
     if (!check.valid) {
       return NextResponse.json({ error: check.error }, { status: 400 });
+    }
+
+    // Enforce Starter (free) plan 3-inbox limit
+    const [{ data: profile }, { count: existingCount }] = await Promise.all([
+      supabase.from("profiles").select("plan").eq("id", user.id).single(),
+      supabase
+        .from("inboxes")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id),
+    ]);
+    const currentPlan = profile?.plan || "free";
+    if (currentPlan === "free" && (existingCount || 0) >= FREE_PLAN_MAX_INBOXES) {
+      return NextResponse.json(
+        {
+          error: `Starter plan allows up to ${FREE_PLAN_MAX_INBOXES} active private inboxes. Delete an existing inbox or upgrade to Pro ($9/mo) for unlimited inboxes.`,
+        },
+        { status: 403 }
+      );
     }
 
     const address = `${alias}@${DEFAULT_DOMAIN}`;

@@ -37,7 +37,7 @@ export interface StoreData {
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const STORE_FILE = path.join(DATA_DIR, "store.json");
-const DEFAULT_DOMAIN = process.env.INBOX_DOMAIN || "inboxforge.io";
+const DEFAULT_DOMAIN = process.env.INBOX_DOMAIN || "tempgo.app";
 const RETENTION_MS = 7 * 24 * 60 * 60 * 1000; // 7-day auto-delete policy
 
 const RESERVED_ALIASES = new Set([
@@ -152,7 +152,7 @@ function createInitialStore(): StoreData {
         fromName: "DevCloud MCP",
         subject: "Workspace invite code: 905218",
         textBody:
-          "Hello Agent,\n\nYour automated onboarding verification code is 905218.\n\nThis message will be automatically deleted after 7 days per InboxForge privacy policy.",
+          "Hello Agent,\n\nYour automated onboarding verification code is 905218.\n\nThis message will be automatically deleted after 7 days per TempGo privacy policy.",
         otpCode: "905218",
         receivedAt: new Date(now - 600_000).toISOString(),
         read: false,

@@ -8,7 +8,7 @@ export default function AcceptableUsePage() {
           1. Permitted Use Cases
         </h2>
         <p className="mt-2">
-          InboxForge is strictly intended for legitimate software QA testing,
+          TempGo is strictly intended for legitimate software QA testing,
           CI/CD verification pipelines, AI agent sandbox workflows, and protecting
           your personal inbox from marketing newsletters.
         </p>
@@ -19,7 +19,7 @@ export default function AcceptableUsePage() {
           2. Strictly Prohibited Services
         </h2>
         <p className="mt-2">
-          You may <strong>never</strong> use InboxForge addresses to register,
+          You may <strong>never</strong> use TempGo addresses to register,
           verify, or access high-risk or regulated identity accounts, including:
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">

@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
         id,
         result: {
           protocolVersion: "2024-11-05",
-          serverInfo: { name: "inboxforge-mcp", version: "1.0.0" },
+          serverInfo: { name: "tempgo-mcp", version: "1.0.0" },
           capabilities: { tools: {} },
         },
       });
