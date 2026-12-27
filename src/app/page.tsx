@@ -1,12 +1,10 @@
 import Link from "next/link";
 import {
-  Mail,
   ShieldCheck,
   Code2,
   Bot,
   Clock,
   CheckCircle2,
-  Sparkles,
   Lock,
 } from "lucide-react";
 import PublicTempMailBox from "@/components/PublicTempMailBox";
@@ -65,27 +63,10 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero Section with Instant Zero-Login Temp Mail Box */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white">
-        <div className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700">
-              <Sparkles className="h-3.5 w-3.5" />
-              Receive-only • 100% Privacy-First • Built-in MCP Server
-            </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-              Instant Disposable &amp; Private{" "}
-              <span className="text-blue-600">@tempgo.app</span> Email
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Use a free temporary email below right away — or upgrade to custom
-              private inboxes, REST API &amp; AI Agent MCP Server.
-            </p>
-          </div>
-
-          <div className="mt-8">
-            <PublicTempMailBox />
-          </div>
+      {/* Hero Section — Clean & Direct Instant Temp Mail Box */}
+      <section className="border-b border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-6xl px-6 py-8">
+          <PublicTempMailBox />
         </div>
       </section>
 
