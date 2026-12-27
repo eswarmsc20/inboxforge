@@ -14,34 +14,34 @@ import PublicTempMailBox from "@/components/PublicTempMailBox";
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+      {/* Top Navbar — Sleek Dark Slate/Cement Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#111827] text-white shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-slate-950 shadow-sm">
               <Mail className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-lg font-bold tracking-tight text-slate-900">
+              <span className="text-lg font-bold tracking-tight text-white">
                 TempGo
               </span>
-              <span className="ml-2 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+              <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
                 API + MCP
               </span>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
-            <a href="#features" className="hover:text-slate-900">
+          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+            <a href="#features" className="transition hover:text-white">
               Features
             </a>
-            <a href="#how-it-works" className="hover:text-slate-900">
+            <a href="#how-it-works" className="transition hover:text-white">
               How it works
             </a>
-            <a href="#pricing" className="hover:text-slate-900">
+            <a href="#pricing" className="transition hover:text-white">
               Pricing
             </a>
-            <Link href="/legal/privacy" className="hover:text-slate-900">
+            <Link href="/legal/privacy" className="transition hover:text-white">
               Privacy
             </Link>
           </nav>
@@ -49,13 +49,13 @@ export default function HomePage() {
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+              className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-white"
             >
               Sign In
             </Link>
             <Link
               href="/dashboard"
-              className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-emerald-400"
             >
               Open Dashboard
             </Link>
