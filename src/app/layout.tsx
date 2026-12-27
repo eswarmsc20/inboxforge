@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import DisableContextMenu from "@/components/DisableContextMenu";
 
 export const metadata: Metadata = {
   title: "TempGo — Private Email Inboxes for Developers, QA & AI Agents",
@@ -15,6 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+        <DisableContextMenu />
         {children}
       </body>
     </html>
