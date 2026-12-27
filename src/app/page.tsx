@@ -6,10 +6,10 @@ import {
   Bot,
   Clock,
   CheckCircle2,
-  ArrowRight,
   Sparkles,
   Lock,
 } from "lucide-react";
+import PublicTempMailBox from "@/components/PublicTempMailBox";
 
 export default function HomePage() {
   return (
@@ -63,134 +63,26 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section with Instant Zero-Login Temp Mail Box */}
       <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
+        <div className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
+          <div className="mx-auto max-w-3xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700">
               <Sparkles className="h-3.5 w-3.5" />
               Receive-only • 100% Privacy-First • Built-in MCP Server
             </div>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-              Your private{" "}
-              <span className="text-blue-600">@tempgo.app</span> inbox for QA
-              &amp; AI agents
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+              Instant Disposable &amp; Private{" "}
+              <span className="text-blue-600">@tempgo.app</span> Email
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              Spin up isolated, receive-only email addresses in seconds. Extract
-              OTP verification codes automatically via dashboard, REST API, or
-              Model Context Protocol (MCP) — while your real email stays private
-              forever.
+            <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Use a free temporary email below right away — or upgrade to custom
+              private inboxes, REST API &amp; AI Agent MCP Server.
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-700">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                Receive-only (Zero spam risk)
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                Arrives in seconds
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                7-day auto-delete
-              </span>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
-              >
-                Create Free Inbox
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href="#pricing"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                View Pricing
-              </a>
-            </div>
           </div>
 
-          {/* Live Preview Card (Clean Dashboard Aesthetic) */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-500">
-                    Your private address
-                  </p>
-                  <p className="font-mono text-sm font-bold text-slate-900">
-                    qa-sandbox@tempgo.app
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                Live Preview
-              </span>
-            </div>
-
-            <div className="mt-4 space-y-3">
-              <div className="flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/40 p-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-600 text-xs font-bold text-white">
-                    A
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Your sign-in code is{" "}
-                      <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono text-blue-700">
-                        481920
-                      </span>
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      no-reply@acme-saas.dev
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs font-medium text-blue-600">2m</span>
-              </div>
-
-              <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500 text-xs font-bold text-white">
-                    C
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Confirm your staging email address
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      alerts@ci-pipeline.dev
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-slate-400">1h</span>
-              </div>
-
-              <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white">
-                    D
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      Workspace invite code: 905218
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      bot-auth@devcloud.io
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs text-slate-400">3h</span>
-              </div>
-            </div>
+          <div className="mt-8">
+            <PublicTempMailBox />
           </div>
         </div>
       </section>

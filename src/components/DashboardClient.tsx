@@ -866,11 +866,20 @@ export default {
                     Unlimited inboxes, 5,000 emails/mo, REST API + MCP Server.
                   </p>
                   <button
-                    onClick={() =>
-                      alert(
-                        "Connect your Lemon Squeezy / Paddle / Razorpay checkout URL here when going live!"
-                      )
-                    }
+                    onClick={() => {
+                      const base = process.env.NEXT_PUBLIC_PRO_CHECKOUT_URL;
+                      if (base) {
+                        const sep = base.includes("?") ? "&" : "?";
+                        const url = userEmail
+                          ? `${base}${sep}checkout[email]=${encodeURIComponent(userEmail)}`
+                          : base;
+                        window.open(url, "_blank");
+                      } else {
+                        alert(
+                          "Add NEXT_PUBLIC_PRO_CHECKOUT_URL in Vercel Environment Variables to activate live Lemon Squeezy checkout!"
+                        );
+                      }
+                    }}
                     className="mt-4 w-full rounded-xl bg-blue-600 py-2.5 text-xs font-semibold text-white hover:bg-blue-700"
                   >
                     Upgrade to Pro ($9/mo)
@@ -885,11 +894,20 @@ export default {
                     SLA.
                   </p>
                   <button
-                    onClick={() =>
-                      alert(
-                        "Connect your Lemon Squeezy / Paddle / Razorpay checkout URL here when going live!"
-                      )
-                    }
+                    onClick={() => {
+                      const base = process.env.NEXT_PUBLIC_TEAM_CHECKOUT_URL;
+                      if (base) {
+                        const sep = base.includes("?") ? "&" : "?";
+                        const url = userEmail
+                          ? `${base}${sep}checkout[email]=${encodeURIComponent(userEmail)}`
+                          : base;
+                        window.open(url, "_blank");
+                      } else {
+                        alert(
+                          "Add NEXT_PUBLIC_TEAM_CHECKOUT_URL in Vercel Environment Variables to activate live Lemon Squeezy checkout!"
+                        );
+                      }
+                    }}
                     className="mt-4 w-full rounded-xl border border-slate-300 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                   >
                     Upgrade to Team ($29/mo)

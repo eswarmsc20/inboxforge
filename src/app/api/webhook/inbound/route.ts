@@ -5,7 +5,9 @@ import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 /**
  * Inbound Email Webhook Endpoint
- * Compatible with Cloudflare Email Workers, Resend, Mailgun, and local QA simulator.
+ * Supports BOTH:
+ * 1. Private user inboxes (stored in `messages` table under RLS)
+ * 2. Instant zero-login public temp addresses (`tgo-*@tempgo.app`, stored in `public_messages`)
  */
 export async function POST(req: NextRequest) {
   try {
@@ -51,44 +53,67 @@ export async function POST(req: NextRequest) {
     }
 
     const toAddress = String(body.to).trim().toLowerCase();
+    const subject = body.subject ? String(body.subject).trim() : "(No Subject)";
+    const textBody = body.textBody ? String(body.textBody) : String(body.text || "");
+    const fromAddress = String(body.from).trim();
+    const fromName =
+      body.fromName?.trim() || fromAddress.split("@")[0] || "Sender";
+    const otpCode = extractOtp(`${subject} ${textBody}`);
+
+    // 1. Check if this belongs to a registered private user inbox
     const { data: inbox } = await admin
       .from("inboxes")
       .select("id, address")
       .eq("address", toAddress)
       .single();
 
-    if (!inbox) {
-      return NextResponse.json(
-        { error: `No active inbox found for ${toAddress}` },
-        { status: 404 }
-      );
+    if (inbox) {
+      const { data: saved, error } = await admin
+        .from("messages")
+        .insert({
+          inbox_id: inbox.id,
+          to_address: inbox.address,
+          from_address: fromAddress,
+          from_name: fromName,
+          subject,
+          text_body: textBody,
+          html_body: body.htmlBody ? String(body.htmlBody) : null,
+          otp_code: otpCode,
+        })
+        .select()
+        .single();
+
+      if (error) {
+        return NextResponse.json({ error: error.message }, { status: 400 });
+      }
+      return NextResponse.json({ received: true, scope: "private", message: saved }, { status: 201 });
     }
 
-    const subject = body.subject ? String(body.subject).trim() : "(No Subject)";
-    const textBody = body.textBody ? String(body.textBody) : String(body.text || "");
-    const otpCode = extractOtp(`${subject} ${textBody}`);
+    // 2. Otherwise, if it's a public instant temp address (`tgo-*@...`), save to `public_messages`
+    if (toAddress.startsWith("tgo-")) {
+      const { data: pubSaved, error: pubError } = await admin
+        .from("public_messages")
+        .insert({
+          to_address: toAddress,
+          from_address: fromAddress,
+          from_name: fromName,
+          subject,
+          text_body: textBody,
+          otp_code: otpCode,
+        })
+        .select()
+        .single();
 
-    const { data: saved, error } = await admin
-      .from("messages")
-      .insert({
-        inbox_id: inbox.id,
-        to_address: inbox.address,
-        from_address: String(body.from).trim(),
-        from_name:
-          body.fromName?.trim() || String(body.from).split("@")[0] || "Sender",
-        subject,
-        text_body: textBody,
-        html_body: body.htmlBody ? String(body.htmlBody) : null,
-        otp_code: otpCode,
-      })
-      .select()
-      .single();
-
-    if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      if (pubError) {
+        return NextResponse.json({ error: pubError.message }, { status: 400 });
+      }
+      return NextResponse.json({ received: true, scope: "public", message: pubSaved }, { status: 201 });
     }
 
-    return NextResponse.json({ received: true, message: saved }, { status: 201 });
+    return NextResponse.json(
+      { error: `No active inbox found for ${toAddress}` },
+      { status: 404 }
+    );
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to ingest email";
     return NextResponse.json({ error: message }, { status: 400 });
