@@ -463,7 +463,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
           <div className="flex items-center gap-2 text-sm text-slate-600">
             <Lock className="h-4 w-4 text-blue-600" />
-            <span>© {new Date().getFullYear()} TempGo. Receive-only privacy infrastructure.</span>
+            <span>© {new Date().getFullYear()} TempGo (Operated by Cynethra). Receive-only privacy infrastructure.</span>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-sm text-slate-600">
             <Link href="/legal/terms" className="hover:text-slate-900">

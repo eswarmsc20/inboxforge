@@ -8,7 +8,7 @@ export default function PrivacyPage() {
         <p>
           This Privacy Policy applies to the <strong>TempGo</strong> free
           instant temporary email website, private dashboard, REST API, and MCP
-          Server services operated at{" "}
+          Server services operated by <strong>Cynethra</strong> at{" "}
           <span className="font-mono text-slate-900">https://tempgo.app</span>{" "}
           (&ldquo;TempGo&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
           &ldquo;our&rdquo;). We are committed to protecting your privacy and

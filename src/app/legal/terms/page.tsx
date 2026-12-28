@@ -7,9 +7,10 @@ export default function TermsPage() {
         <h2 className="text-base font-bold text-slate-900">1. Eligibility</h2>
         <p className="mt-2">
           You must be at least 18 years old and legally able to enter into a
-          binding contract to use TempGo. By creating an inbox or using our
-          API/MCP endpoints, you agree to these Terms and our Acceptable Use
-          Policy.
+          binding contract to use TempGo (https://tempgo.app), a software
+          product operated by <strong>Cynethra</strong>. By creating an inbox or
+          using our API/MCP endpoints, you agree to these Terms and our
+          Acceptable Use Policy.
         </p>
       </section>
 
