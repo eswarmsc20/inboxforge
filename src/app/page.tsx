@@ -41,6 +41,9 @@ export default function HomePage() {
             <a href="#pricing" className="transition hover:text-white">
               Pricing
             </a>
+            <Link href="/guides" className="transition hover:text-white">
+              Guides
+            </Link>
             <Link href="/legal/privacy" className="transition hover:text-white">
               Privacy
             </Link>
@@ -315,6 +318,102 @@ export default function HomePage() {
               className="mt-8 block rounded-xl border border-slate-300 py-3 text-center text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
             >
               Upgrade to Team
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SEO FAQ Section + Google FAQPage JSON-LD Structured Data */}
+      <section className="border-t border-slate-200 bg-white py-16">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "What is TempGo disposable temporary email?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "TempGo provides instant receive-only @tempgo.app temporary email addresses for fast OTP verification, QA testing, and AI agent workflows without exposing your personal Gmail.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "How long are emails stored on TempGo?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Free homepage temporary emails (tgo-*@tempgo.app) are automatically deleted after 2 hours. Private dashboard inboxes auto-delete messages after 7 days or immediately when you click Delete.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Can AI agents like Claude or Cursor read OTP codes with TempGo?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. TempGo includes a native JSON-RPC Model Context Protocol (MCP) Server at https://tempgo.app/api/mcp so AI agents can create inboxes and extract verification codes autonomously.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Is TempGo safe and receive-only?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. TempGo is strictly receive-only with no outbound SMTP sending, protecting against spam abuse while maintaining GDPR-friendly automatic deletion.",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Everything you need to know about TempGo temporary email, privacy
+              &amp; MCP integration.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {[
+              {
+                q: "What is TempGo disposable temporary email?",
+                a: "TempGo gives you instant receive-only @tempgo.app addresses to receive OTPs, sign-up links, and QA test emails while keeping your real inbox 100% private.",
+              },
+              {
+                q: "How long are incoming emails kept?",
+                a: "Free homepage addresses (tgo-*@tempgo.app) automatically purge messages after 2 hours. Private dashboard inboxes auto-delete after 7 days, or anytime you delete them.",
+              },
+              {
+                q: "How does the AI Agent MCP Server work?",
+                a: "Connect Claude, Cursor, or custom AI agents to https://tempgo.app/api/mcp so they can create testing addresses and fetch auto-extracted OTP codes autonomously.",
+              },
+              {
+                q: "Can I use TempGo for banking or government portals?",
+                a: "No. Per our Acceptable Use Policy, TempGo is designed for QA testing, privacy sign-ups, and AI sandboxes — never for banking, crypto exchanges, or government accounts.",
+              },
+            ].map((item) => (
+              <div
+                key={item.q}
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
+              >
+                <h3 className="text-sm font-bold text-slate-900">{item.q}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/guides"
+              className="text-sm font-semibold text-blue-600 hover:underline"
+            >
+              Read our developer &amp; privacy guides →
             </Link>
           </div>
         </div>
