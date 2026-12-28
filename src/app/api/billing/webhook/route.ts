@@ -2,28 +2,36 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
 /**
- * Billing Webhook — Supports Dodo Payments (Standard Webhooks) & Lemon Squeezy
+ * Unified Billing Webhook — Supports Razorpay, Dodo Payments & Lemon Squeezy
  * Automatically upgrades/downgrades a user's `profiles.plan` in Supabase upon payment.
  *
- * Dodo Payments Setup -> Developer -> Webhooks:
+ * Razorpay Setup -> Account & Settings -> Webhooks -> Add New Webhook:
  * URL: https://tempgo.app/api/billing/webhook
- * Events: subscription.active, subscription.renewed, subscription.cancelled, subscription.expired, payment.succeeded
+ * Events: payment.captured, payment_link.paid, subscription.activated, subscription.charged, subscription.cancelled
  */
 export async function POST(req: NextRequest) {
   try {
     const rawBody = await req.text();
     const payload = JSON.parse(rawBody);
 
-    // Support both Dodo Payments (`type` + `data`) and Lemon Squeezy (`meta.event_name`)
+    // Detect event type across Razorpay (`event`), Dodo (`type`), and Lemon Squeezy (`meta.event_name`)
     const eventType: string =
-      payload?.type || payload?.meta?.event_name || "";
-    const data = payload?.data || {};
-    const attrs = data?.attributes || data;
+      payload?.event || payload?.type || payload?.meta?.event_name || "";
+
+    // Extract customer email across all supported gateways
+    const rzpPayment = payload?.payload?.payment?.entity;
+    const rzpPaymentLink = payload?.payload?.payment_link?.entity;
+    const rzpSub = payload?.payload?.subscription?.entity;
+    const dodoData = payload?.data?.attributes || payload?.data || {};
 
     const userEmail: string = (
-      attrs?.customer?.email ||
-      attrs?.customer_email ||
-      attrs?.user_email ||
+      rzpPayment?.email ||
+      rzpPayment?.notes?.email ||
+      rzpPaymentLink?.customer?.email ||
+      rzpSub?.notes?.email ||
+      dodoData?.customer?.email ||
+      dodoData?.customer_email ||
+      dodoData?.user_email ||
       payload?.meta?.custom_data?.email ||
       ""
     )
@@ -46,16 +54,26 @@ export async function POST(req: NextRequest) {
     }
 
     const productLabel = String(
-      attrs?.product_name ||
-        attrs?.variant_name ||
-        attrs?.product_id ||
-        attrs?.metadata?.plan ||
+      rzpPaymentLink?.description ||
+        rzpPayment?.description ||
+        rzpPayment?.notes?.plan ||
+        dodoData?.product_name ||
+        dodoData?.variant_name ||
+        dodoData?.product_id ||
+        dodoData?.metadata?.plan ||
         ""
     ).toLowerCase();
+
+    // Check amount in paise/cents as backup for Razorpay (Team ~Rs 2499 / $29 vs Pro ~Rs 799 / $9)
+    const rzpAmount = Number(rzpPayment?.amount || rzpPaymentLink?.amount || 0);
 
     let nextPlan: "free" | "pro" | "team" | null = null;
 
     if (
+      eventType === "payment.captured" ||
+      eventType === "payment_link.paid" ||
+      eventType === "subscription.activated" ||
+      eventType === "subscription.charged" ||
       eventType === "subscription.active" ||
       eventType === "subscription.renewed" ||
       eventType === "payment.succeeded" ||
@@ -63,10 +81,10 @@ export async function POST(req: NextRequest) {
       eventType === "subscription_created" ||
       eventType === "subscription_updated"
     ) {
-      const status = String(attrs?.status || "active").toLowerCase();
+      const status = String(dodoData?.status || "active").toLowerCase();
       if (status === "expired" || status === "cancelled" || status === "failed") {
         nextPlan = "free";
-      } else if (productLabel.includes("team")) {
+      } else if (productLabel.includes("team") || rzpAmount >= 200000) {
         nextPlan = "team";
       } else {
         nextPlan = "pro";
@@ -74,6 +92,7 @@ export async function POST(req: NextRequest) {
     } else if (
       eventType === "subscription.expired" ||
       eventType === "subscription.cancelled" ||
+      eventType === "subscription.halted" ||
       eventType === "subscription_expired"
     ) {
       nextPlan = "free";
