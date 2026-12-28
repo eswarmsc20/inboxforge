@@ -853,31 +853,51 @@ export default {
                 Subscription &amp; Payment Integration Ready
               </h2>
               <p className="mt-2 text-sm text-slate-600">
-                You are currently on the <strong>Starter ($0/mo)</strong> plan.
-                Because TempGo is a 100% receive-only developer &amp; QA
-                testing tool, instant UPI &amp; card payments are powered securely
-                by <strong>Razorpay</strong>.
+                You are currently on the <strong>{plan.toUpperCase()}</strong>{" "}
+                plan. Choose Global USD (Cards / Apple Pay / Google Pay via{" "}
+                <strong>Dodo Payments</strong>) or India UPI / INR (via{" "}
+                <strong>Razorpay</strong>) for instant activation.
               </p>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div className="rounded-xl border-2 border-blue-600 p-5">
-                  <p className="text-sm font-bold text-slate-900">
-                    Pro Builder — $9 / month
-                  </p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-bold text-slate-900">
+                      Pro Builder — $9 / month
+                    </p>
+                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-blue-700">
+                      POPULAR
+                    </span>
+                  </div>
                   <p className="mt-1 text-xs text-slate-500">
                     Unlimited inboxes, 5,000 emails/mo, REST API + MCP Server.
                   </p>
-                  <button
-                    onClick={() => {
-                      const base = "https://rzp.io/rzp/8PUFnNNe";
-                      const url = userEmail
-                        ? `${base}?email=${encodeURIComponent(userEmail)}`
-                        : base;
-                      window.open(url, "_blank");
-                    }}
-                    className="mt-4 w-full rounded-xl bg-blue-600 py-2.5 text-xs font-semibold text-white hover:bg-blue-700"
-                  >
-                    Upgrade to Pro ($9 / ₹799 mo)
-                  </button>
+                  <div className="mt-4 space-y-2">
+                    <button
+                      onClick={() => {
+                        const base =
+                          "https://checkout.dodopayments.com/buy/pdt_0Nv08VXttuXWmeqAw570U?quantity=1";
+                        const url = userEmail
+                          ? `${base}&email=${encodeURIComponent(userEmail)}`
+                          : base;
+                        window.open(url, "_blank");
+                      }}
+                      className="w-full rounded-xl bg-blue-600 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-700"
+                    >
+                      🌍 Pay $9/mo (Global USD / Cards)
+                    </button>
+                    <button
+                      onClick={() => {
+                        const base = "https://rzp.io/rzp/8PUFnNNe";
+                        const url = userEmail
+                          ? `${base}?email=${encodeURIComponent(userEmail)}`
+                          : base;
+                        window.open(url, "_blank");
+                      }}
+                      className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100"
+                    >
+                      🇮🇳 Pay ₹799/mo (India UPI / RuPay)
+                    </button>
+                  </div>
                 </div>
                 <div className="rounded-xl border border-slate-200 p-5">
                   <p className="text-sm font-bold text-slate-900">
@@ -887,18 +907,33 @@ export default {
                     Custom domains, 50,000 emails/mo, team seats &amp; priority
                     SLA.
                   </p>
-                  <button
-                    onClick={() => {
-                      const base = "https://rzp.io/rzp/5uovEaX";
-                      const url = userEmail
-                        ? `${base}?email=${encodeURIComponent(userEmail)}`
-                        : base;
-                      window.open(url, "_blank");
-                    }}
-                    className="mt-4 w-full rounded-xl border border-slate-300 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
-                  >
-                    Upgrade to Team ($29 / ₹2,499 mo)
-                  </button>
+                  <div className="mt-4 space-y-2">
+                    <button
+                      onClick={() => {
+                        const base =
+                          "https://checkout.dodopayments.com/buy/pdt_0Nv08lwxYF2I9YxSN99AG?quantity=1";
+                        const url = userEmail
+                          ? `${base}&email=${encodeURIComponent(userEmail)}`
+                          : base;
+                        window.open(url, "_blank");
+                      }}
+                      className="w-full rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+                    >
+                      🌍 Pay $29/mo (Global USD / Cards)
+                    </button>
+                    <button
+                      onClick={() => {
+                        const base = "https://rzp.io/rzp/5uovEaX";
+                        const url = userEmail
+                          ? `${base}?email=${encodeURIComponent(userEmail)}`
+                          : base;
+                        window.open(url, "_blank");
+                      }}
+                      className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100"
+                    >
+                      🇮🇳 Pay ₹2,499/mo (India UPI / RuPay)
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
