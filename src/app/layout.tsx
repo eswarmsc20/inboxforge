@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import DisableContextMenu from "@/components/DisableContextMenu";
 
@@ -61,6 +62,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
         <DisableContextMenu />
         {children}
+        <Analytics />
       </body>
     </html>
   );
