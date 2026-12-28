@@ -855,8 +855,8 @@ export default {
               <p className="mt-2 text-sm text-slate-600">
                 You are currently on the <strong>Starter ($0/mo)</strong> plan.
                 Because TempGo is a 100% receive-only developer &amp; QA
-                testing tool, global USD &amp; UPI payments are powered securely
-                by <strong>Dodo Payments</strong>.
+                testing tool, instant UPI &amp; card payments are powered securely
+                by <strong>Razorpay</strong>.
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border-2 border-blue-600 p-5">
@@ -868,22 +868,15 @@ export default {
                   </p>
                   <button
                     onClick={() => {
-                      const base = process.env.NEXT_PUBLIC_PRO_CHECKOUT_URL;
-                      if (base) {
-                        const sep = base.includes("?") ? "&" : "?";
-                        const url = userEmail
-                          ? `${base}${sep}email=${encodeURIComponent(userEmail)}`
-                          : base;
-                        window.open(url, "_blank");
-                      } else {
-                        alert(
-                          "Add NEXT_PUBLIC_PRO_CHECKOUT_URL in Vercel Environment Variables to activate live Dodo Payments checkout!"
-                        );
-                      }
+                      const base = "https://rzp.io/rzp/8PUFnNNe";
+                      const url = userEmail
+                        ? `${base}?email=${encodeURIComponent(userEmail)}`
+                        : base;
+                      window.open(url, "_blank");
                     }}
                     className="mt-4 w-full rounded-xl bg-blue-600 py-2.5 text-xs font-semibold text-white hover:bg-blue-700"
                   >
-                    Upgrade to Pro ($9/mo)
+                    Upgrade to Pro ($9 / ₹799 mo)
                   </button>
                 </div>
                 <div className="rounded-xl border border-slate-200 p-5">
@@ -896,22 +889,15 @@ export default {
                   </p>
                   <button
                     onClick={() => {
-                      const base = process.env.NEXT_PUBLIC_TEAM_CHECKOUT_URL;
-                      if (base) {
-                        const sep = base.includes("?") ? "&" : "?";
-                        const url = userEmail
-                          ? `${base}${sep}email=${encodeURIComponent(userEmail)}`
-                          : base;
-                        window.open(url, "_blank");
-                      } else {
-                        alert(
-                          "Add NEXT_PUBLIC_TEAM_CHECKOUT_URL in Vercel Environment Variables to activate live Dodo Payments checkout!"
-                        );
-                      }
+                      const base = "https://rzp.io/rzp/5uovEaX";
+                      const url = userEmail
+                        ? `${base}?email=${encodeURIComponent(userEmail)}`
+                        : base;
+                      window.open(url, "_blank");
                     }}
                     className="mt-4 w-full rounded-xl border border-slate-300 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                   >
-                    Upgrade to Team ($29/mo)
+                    Upgrade to Team ($29 / ₹2,499 mo)
                   </button>
                 </div>
               </div>
