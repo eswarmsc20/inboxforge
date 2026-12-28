@@ -4,21 +4,37 @@ import DisableContextMenu from "@/components/DisableContextMenu";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tempgo.app"),
-  title: "TempGo — Instant Disposable Email, Private Inboxes, API & MCP Server",
+  alternates: {
+    canonical: "https://tempgo.app",
+  },
+  title: "TempGo (Temp Go) — Free Instant Disposable Email, OTP Extractor & MCP Server",
   description:
-    "Free instant @tempgo.app disposable email with zero sign-up, plus private custom inboxes, automated OTP extraction, REST API, and native MCP Server for AI agents.",
+    "TempGo (Temp Go) gives you free instant @tempgo.app disposable temporary email with zero sign-up, plus private custom inboxes, automated OTP extraction, REST API & AI Agent MCP Server.",
   keywords: [
-    "temp mail",
-    "disposable email",
-    "temporary email",
+    "temp go",
     "tempgo",
+    "tempgo.app",
+    "temp mail",
+    "free temporary email",
+    "disposable email",
+    "temporary email for otp",
     "otp email testing",
     "mcp email server",
     "ai agent email inbox",
     "private email inbox",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "TempGo — Instant Disposable & Private Email for Developers & AI Agents",
+    title: "TempGo (Temp Go) — Free Instant Disposable Email & AI Agent MCP Server",
     description:
       "Instant free @tempgo.app disposable email + custom private inboxes, auto OTP extraction, REST API & native MCP Server.",
     url: "https://tempgo.app",
@@ -28,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TempGo — Instant Disposable Email + AI Agent MCP Server",
+    title: "TempGo (Temp Go) — Free Disposable Email + AI Agent MCP Server",
     description:
       "Free instant @tempgo.app temp email + private custom inboxes, auto OTP extraction & native MCP Server.",
     images: ["/logo.png"],

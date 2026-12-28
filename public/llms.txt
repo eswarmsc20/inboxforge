@@ -1,0 +1,26 @@
+# TempGo (Temp Go) — https://tempgo.app
+
+> TempGo (also known as Temp Go) is a privacy-first, receive-only disposable temporary email service, automated OTP extractor, QA testing REST API, and native Model Context Protocol (MCP) Server for AI agents.
+
+## Key Features
+- **Instant Free Temporary Email (No Login Required):** Visit https://tempgo.app to get an instant randomized `tgo-xxxxxx@tempgo.app` address. Incoming emails auto-delete after 2 hours.
+- **Private Custom Inboxes:** Sign in at https://tempgo.app/dashboard to claim custom addresses (`yourname@tempgo.app`) with 7-day automatic deletion.
+- **Automatic OTP Extraction:** Automatically highlights 4–8 digit verification codes with 1-click copy and JSON API extraction.
+- **Native AI Agent MCP Server:** JSON-RPC 2.0 MCP endpoint at `https://tempgo.app/api/mcp` with `list_inboxes`, `create_inbox`, and `get_latest_otp` tools for Claude, Cursor, and autonomous AI agents.
+- **100% Receive-Only Privacy:** No outbound SMTP sending; GDPR and CCPA compliant.
+
+## Pricing
+- **Starter:** $0/month (Unlimited instant homepage temp mail + 3 private inboxes, 50 emails/month)
+- **Pro Builder:** $9/month (Unlimited private inboxes, 5,000 emails/month, REST API + MCP Server)
+- **Team:** $29/month (Custom domains, 50,000 emails/month, team seats)
+
+## Important Links
+- Homepage (Free Instant Temp Mail): https://tempgo.app
+- Private Dashboard: https://tempgo.app/dashboard
+- Developer & Privacy Guides: https://tempgo.app/guides
+- Guide — Disposable Email for OTP Verification: https://tempgo.app/guides/disposable-temp-email-for-otp-verification
+- Guide — Automate OTP Testing in Playwright & Cypress: https://tempgo.app/guides/automate-email-otp-testing-playwright-cypress
+- Guide — Give AI Agents a Private Email Inbox with MCP: https://tempgo.app/guides/give-ai-agents-private-email-inbox-mcp
+- Privacy Policy: https://tempgo.app/legal/privacy
+- Terms of Service: https://tempgo.app/legal/terms
+- Support Contact: support@tempgo.app

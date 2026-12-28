@@ -12,6 +12,45 @@ import PublicTempMailBox from "@/components/PublicTempMailBox";
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
+      {/* Global SEO & AI Search Structured Data (WebSite, Organization, SoftwareApplication) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "TempGo",
+              alternateName: ["Temp Go", "TempGo App", "tempgo.app"],
+              url: "https://tempgo.app",
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "TempGo",
+              url: "https://tempgo.app",
+              logo: "https://tempgo.app/logo.png",
+              email: "support@tempgo.app",
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: "TempGo",
+              alternateName: "Temp Go",
+              applicationCategory: "DeveloperApplication",
+              operatingSystem: "Web",
+              url: "https://tempgo.app",
+              description:
+                "Receive-only instant disposable temporary email, automatic OTP extractor, QA testing REST API, and native MCP Server for AI agents.",
+              offers: {
+                "@type": "Offer",
+                price: "0",
+                priceCurrency: "USD",
+              },
+            },
+          ]),
+        }}
+      />
       {/* Top Navbar — Sleek Dark Slate/Cement Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#111827] text-white shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
