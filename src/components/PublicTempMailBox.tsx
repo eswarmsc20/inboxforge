@@ -12,7 +12,10 @@ import {
   Lock,
   ArrowRight,
   Clock,
+  QrCode,
+  X,
 } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
 
 interface PublicMessage {
   id: string;
@@ -54,8 +57,17 @@ export default function PublicTempMailBox() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [showQr, setShowQr] = useState(false);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = (params.get("addr") || "").trim().toLowerCase();
+    if (fromUrl && fromUrl.startsWith("tgo-") && fromUrl.endsWith(`@${DOMAIN}`)) {
+      window.localStorage.setItem(STORAGE_KEY, fromUrl);
+      setAddress(fromUrl);
+      return;
+    }
+
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved && saved.startsWith("tgo-") && saved.endsWith(`@${DOMAIN}`)) {
       setAddress(saved);
@@ -133,6 +145,14 @@ export default function PublicTempMailBox() {
           <span className="flex-1 truncate font-mono text-base font-bold text-white sm:text-lg">
             {address || "Generating address..."}
           </span>
+          <button
+            type="button"
+            onClick={() => setShowQr(true)}
+            title="Open on mobile via QR code"
+            className="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-700/70 p-2.5 text-slate-200 transition hover:bg-slate-600 hover:text-white"
+          >
+            <QrCode className="h-4 w-4" />
+          </button>
           <button
             onClick={() => address && handleCopy(address, "addr")}
             className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
@@ -255,6 +275,45 @@ export default function PublicTempMailBox() {
           </div>
         )}
       </div>
+
+      {/* QR Code Modal — Scan to open the same live inbox on mobile */}
+      {showQr && address && (
+        <div
+          onClick={() => setShowQr(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-2xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900">
+                Scan to Open on Mobile
+              </h3>
+              <button
+                onClick={() => setShowQr(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              Scan this QR code with your phone camera to open the exact same
+              live TempGo inbox.
+            </p>
+            <div className="mx-auto mt-5 inline-block rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <QRCodeSVG
+                value={`https://${DOMAIN}/?addr=${encodeURIComponent(address)}`}
+                size={180}
+                level="M"
+              />
+            </div>
+            <p className="mt-4 rounded-xl bg-slate-100 px-3 py-2 font-mono text-xs font-semibold text-slate-700">
+              {address}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
