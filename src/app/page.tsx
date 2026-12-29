@@ -466,6 +466,15 @@ export default function HomePage() {
             <span>© {new Date().getFullYear()} TempGo (Operated by Cynethra). Receive-only privacy infrastructure.</span>
           </div>
           <div className="flex flex-wrap items-center gap-6 text-sm text-slate-600">
+            <Link href="/about" className="hover:text-slate-900">
+              About
+            </Link>
+            <Link href="/alternatives" className="hover:text-slate-900">
+              Compare
+            </Link>
+            <Link href="/guides" className="hover:text-slate-900">
+              Guides
+            </Link>
             <Link href="/legal/terms" className="hover:text-slate-900">
               Terms of Service
             </Link>
