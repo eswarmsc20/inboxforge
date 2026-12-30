@@ -140,6 +140,115 @@ console.log("Extracted OTP:", latestOtp);`,
       },
     ],
   },
+  {
+    slug: "automate-otp-email-testing-cypress-selenium",
+    title: "How to Test OTP & Sign-Up Emails in Cypress and Selenium (No Gmail Needed)",
+    description:
+      "Use TempGo disposable @tempgo.app addresses and JSON responses to reliably test email OTPs, confirmation links, and password resets in Cypress and Selenium.",
+    category: "QA Automation",
+    readTime: "4 min read",
+    publishedAt: "2026-12-30",
+    sections: [
+      {
+        heading: "Why Automated Email Testing Breaks in CI/CD",
+        body: [
+          "Many QA teams start by connecting Cypress or Selenium tests to a shared Gmail inbox. Soon after, 2FA prompts, app-password blocks, rate limits, and colliding test emails cause flaky CI builds.",
+          "Using isolated, receive-only @tempgo.app addresses eliminates shared inbox noise and extracts verification codes cleanly over HTTP.",
+        ],
+      },
+      {
+        heading: "Reading an OTP Code in Cypress",
+        body: [
+          "Generate a unique tgo-*@tempgo.app address per test run, submit your sign-up form, and poll TempGo's public inbox endpoint with cy.request() until the verification email arrives:",
+        ],
+        code: `// Cypress example: poll TempGo for the latest OTP
+const testEmail = \`tgo-\${Date.now().toString(36).slice(-6)}@tempgo.app\`;
+
+cy.visit("/signup");
+cy.get('input[type="email"]').type(testEmail);
+cy.get('button[type="submit"]').click();
+
+cy.request(\`https://tempgo.app/api/public-inbox?address=\${testEmail}\`)
+  .its("body.messages")
+  .should("have.length.greaterThan", 0)
+  .then((messages) => {
+    const otp = messages[0].otpCode;
+    cy.get('input[name="otp"]').type(otp);
+  });`,
+      },
+      {
+        heading: "Reading an OTP Code in Selenium (Python)",
+        body: [
+          "The same workflow works cleanly in Selenium or pytest suites using Python's standard requests library:",
+        ],
+        code: `import time, requests
+
+def wait_for_otp(address, timeout_sec=30):
+    deadline = time.time() + timeout_sec
+    url = f"https://tempgo.app/api/public-inbox?address={address}"
+    while time.time() < deadline:
+        msgs = requests.get(url, timeout=10).json().get("messages", [])
+        if msgs and msgs[0].get("otpCode"):
+            return msgs[0]["otpCode"]
+        time.sleep(2)
+    raise TimeoutError(f"No OTP arrived for {address}")`,
+      },
+      {
+        heading: "Scale Up with Private Dashboard Inboxes",
+        body: [
+          "For long-running staging environments or team QA workflows that need 7-day retention and isolated account access, create private custom inboxes in the TempGo Dashboard. Starter is free with 3 private inboxes, and Pro ($9/mo) unlocks unlimited inboxes.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "connect-tempgo-mcp-server-cursor-claude-desktop",
+    title: "How to Connect TempGo MCP Server to Cursor & Claude Desktop",
+    description:
+      "Step-by-step setup guide to connect the TempGo JSON-RPC MCP Server (https://tempgo.app/api/mcp) to Cursor, Claude Desktop, and custom AI coding agents.",
+    category: "AI Agents & MCP",
+    readTime: "4 min read",
+    publishedAt: "2026-12-30",
+    sections: [
+      {
+        heading: "What You Can Do with TempGo + MCP",
+        body: [
+          "The Model Context Protocol (MCP) lets AI assistants call external tools safely. By connecting TempGo's receive-only MCP endpoint, your AI coding agent can test sign-up flows, read verification emails, and extract OTP codes without touching your personal email account.",
+        ],
+      },
+      {
+        heading: "1. Add TempGo to Your MCP Client Config",
+        body: [
+          "Open your MCP client configuration file (for example Cursor's mcp.json or Claude Desktop's MCP config) and add the TempGo server entry:",
+        ],
+        code: `{
+  "mcpServers": {
+    "tempgo": {
+      "url": "https://tempgo.app/api/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_TEMPGO_API_KEY"
+      }
+    }
+  }
+}`,
+      },
+      {
+        heading: "2. Inspect Available Tools via curl",
+        body: [
+          "You can verify the live JSON-RPC 2.0 endpoint directly from your terminal before restarting your editor:",
+        ],
+        code: `curl -X POST "https://tempgo.app/api/mcp" \\
+  -H "Content-Type: application/json" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`,
+      },
+      {
+        heading: "3. Safety Best Practices for AI Email Sandboxes",
+        body: [
+          "Never connect an autonomous agent to banking, cryptocurrency, healthcare, or government verification emails. TempGo is strictly receive-only and automatically deletes messages (2 hours for public addresses, 7 days for private inboxes) to keep your testing data footprint minimal.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {

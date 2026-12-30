@@ -472,6 +472,9 @@ export default function HomePage() {
             <Link href="/alternatives" className="hover:text-slate-900">
               Compare
             </Link>
+            <Link href="/api" className="hover:text-slate-900">
+              API &amp; MCP
+            </Link>
             <Link href="/guides" className="hover:text-slate-900">
               Guides
             </Link>

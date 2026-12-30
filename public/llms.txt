@@ -18,9 +18,14 @@
 - Homepage (Free Instant Temp Mail): https://tempgo.app
 - Private Dashboard: https://tempgo.app/dashboard
 - Developer & Privacy Guides: https://tempgo.app/guides
+- REST API & MCP Server Docs: https://tempgo.app/api
+- Alternatives & Comparison: https://tempgo.app/alternatives
+- About TempGo: https://tempgo.app/about
 - Guide — Disposable Email for OTP Verification: https://tempgo.app/guides/disposable-temp-email-for-otp-verification
 - Guide — Automate OTP Testing in Playwright & Cypress: https://tempgo.app/guides/automate-email-otp-testing-playwright-cypress
+- Guide — Test OTP Emails in Cypress and Selenium: https://tempgo.app/guides/automate-otp-email-testing-cypress-selenium
 - Guide — Give AI Agents a Private Email Inbox with MCP: https://tempgo.app/guides/give-ai-agents-private-email-inbox-mcp
+- Guide — Connect TempGo MCP Server to Cursor & Claude Desktop: https://tempgo.app/guides/connect-tempgo-mcp-server-cursor-claude-desktop
 - Privacy Policy: https://tempgo.app/legal/privacy
 - Terms of Service: https://tempgo.app/legal/terms
 - Support Contact: support@tempgo.app
