@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
           "PerplexityBot",
           "ClaudeBot",
         ],
-        allow: ["/", "/guides/", "/legal/", "/secret", "/llms.txt"],
+        allow: ["/", "/guides/", "/legal/", "/secret", "/webhook", "/llms.txt"],
         disallow: ["/api/", "/dashboard", "/secret/"],
       },
     ],

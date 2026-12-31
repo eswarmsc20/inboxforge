@@ -11,6 +11,7 @@ import {
   Clock,
   ArrowLeft,
   Plus,
+  Webhook,
 } from "lucide-react";
 
 function bytesToBase64Url(bytes: Uint8Array): string {
@@ -114,6 +115,13 @@ export default function SecretCreatorClient() {
             >
               <ArrowLeft className="h-4 w-4" />
               Temp Mail
+            </Link>
+            <Link
+              href="/webhook"
+              className="hidden items-center gap-1.5 text-slate-300 hover:text-blue-300 sm:inline-flex"
+            >
+              <Webhook className="h-4 w-4" />
+              Webhook Tester
             </Link>
             <Link
               href="/dashboard"
