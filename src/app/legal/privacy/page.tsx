@@ -3,12 +3,13 @@ import LegalLayout from "@/components/LegalLayout";
 
 export default function PrivacyPage() {
   return (
-    <LegalLayout title="Privacy Policy" updatedAt="December 27, 2026">
+    <LegalLayout title="Privacy Policy" updatedAt="January 1, 2027">
       <section>
         <p>
           This Privacy Policy applies to the <strong>TempGo</strong> free
-          instant temporary email website, private dashboard, REST API, and MCP
-          Server services operated by <strong>Cynethra</strong> at{" "}
+          instant temporary email website, Zero-Knowledge Secret Notes,
+          Developer Webhook Inspector / Tester, private dashboard, REST API, and
+          MCP Server services operated by <strong>Cynethra</strong> at{" "}
           <span className="font-mono text-slate-900">https://tempgo.app</span>{" "}
           (&ldquo;TempGo&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
           &ldquo;our&rdquo;). We are committed to protecting your privacy and
@@ -21,7 +22,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2 className="text-base font-bold text-slate-900">
-          1. What TempGo Does (Free vs. Private Plans)
+          1. What TempGo Does (Free Tools vs. Private Plans)
         </h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>
@@ -31,6 +32,26 @@ export default function PrivacyPage() {
             homepage without registration. Messages received on free public
             temporary addresses are automatically and permanently deleted after{" "}
             <strong>2 hours</strong>.
+          </li>
+          <li>
+            <strong>Zero-Knowledge Secret Notes (<code>/secret</code>):</strong>{" "}
+            Messages are encrypted directly inside your browser using{" "}
+            <strong>AES-256-GCM</strong> before upload. Our servers store only
+            the encrypted ciphertext and initialization vector — never the
+            decryption key, which stays solely in the URL <code>#fragment</code>
+            . Notes are atomically destroyed the first time they are revealed,
+            or automatically deleted after the selected expiration period (1
+            hour, 24 hours, or 7 days).
+          </li>
+          <li>
+            <strong>Webhook Inspector &amp; Tester (<code>/webhook</code>):</strong>{" "}
+            Provides temporary debugging URLs (<code>/api/hook/&lt;id&gt;</code>)
+            that capture incoming HTTP requests (method, query parameters,
+            selected headers, source IP, and body up to 32 KB) so developers can
+            inspect webhook payloads. Sensitive cookie and internal proxy tokens
+            are automatically stripped before storage. Captured requests are
+            capped at the latest 50 per endpoint and automatically purged after{" "}
+            <strong>24 hours</strong> (or immediately when you click Clear).
           </li>
           <li>
             <strong>TempGo Private Dashboard, Pro &amp; Team Plans:</strong>{" "}
@@ -54,10 +75,10 @@ export default function PrivacyPage() {
         </h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>
-            <strong>Free Homepage Visitors:</strong> No personal registration
-            data (name, real email, or phone number) is collected. We store your
-            currently generated randomized address locally in your own browser
-            (localStorage) for convenience.
+            <strong>Free Tool Visitors:</strong> No personal registration data
+            (name, real email, or phone number) is collected. We store your
+            currently generated temporary email address or webhook endpoint ID
+            locally in your own browser (localStorage) for convenience.
           </li>
           <li>
             <strong>Registered &amp; Paid Accounts:</strong> We collect only
@@ -89,6 +110,16 @@ export default function PrivacyPage() {
             purged automatically after <strong>2 hours</strong>.
           </li>
           <li>
+            Encrypted Secret Notes are permanently deleted immediately upon
+            first reveal, or automatically after your chosen expiry (1 hour, 24
+            hours, or 7 days).
+          </li>
+          <li>
+            Captured Webhook Tester requests are limited to the latest 50 per
+            endpoint and purged automatically after <strong>24 hours</strong>{" "}
+            (or immediately via the Clear button).
+          </li>
+          <li>
             Private account emails are purged automatically after{" "}
             <strong>7 days</strong>, or instantly when you delete an inbox.
           </li>
@@ -105,7 +136,10 @@ export default function PrivacyPage() {
         </h2>
         <p className="mt-2">
           We use essential cookies and browser storage to keep registered users
-          signed in securely and to remember your temporary address session.
+          signed in securely and to remember your temporary address or webhook
+          endpoint session. We also use privacy-focused, cookieless{" "}
+          <strong>Vercel Web Analytics</strong> to measure aggregate page views
+          and traffic sources without tracking individual users across sites.
         </p>
         <p className="mt-2">
           On free pages, we may partner with third-party advertising networks
@@ -158,9 +192,12 @@ export default function PrivacyPage() {
             authentication.
           </li>
           <li>
-            <strong>Merchant of Record (Lemon Squeezy / Paddle):</strong>{" "}
-            Handles all paid subscription checkout, billing, and global tax
-            compliance. TempGo never sees or stores your credit card details.
+            <strong>Payment Processors (Dodo Payments &amp; Razorpay):</strong>{" "}
+            Global USD subscriptions are processed by{" "}
+            <strong>Dodo Payments</strong> (acting as Merchant of Record for
+            international checkout and tax compliance). Domestic Indian INR
+            payments are processed by <strong>Razorpay</strong>. TempGo never
+            sees or stores your credit card, debit card, or UPI credentials.
           </li>
         </ul>
       </section>

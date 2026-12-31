@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 
 export default function TermsPage() {
   return (
-    <LegalLayout title="Terms of Service" updatedAt="December 2026">
+    <LegalLayout title="Terms of Service" updatedAt="January 1, 2027">
       <section>
         <h2 className="text-base font-bold text-slate-900">1. Eligibility</h2>
         <p className="mt-2">
@@ -19,11 +19,13 @@ export default function TermsPage() {
           2. Nature of the Service
         </h2>
         <p className="mt-2">
-          TempGo provides receive-only private email inboxes designed for
-          software QA testing, developer automation, AI agent workflows, and
-          personal inbox privacy. We do not offer outbound email sending (SMTP),
-          and claiming an alias grants temporary access rather than permanent
-          domain or address ownership.
+          TempGo provides receive-only private email inboxes, zero-knowledge
+          burn-after-reading Secret Notes (<code>/secret</code>), and temporary
+          Webhook Inspector / Tester endpoints (<code>/webhook</code>) designed
+          for software QA testing, developer automation, AI agent workflows, and
+          personal privacy. We do not offer outbound email sending (SMTP), and
+          claiming an alias or webhook endpoint grants temporary access rather
+          than permanent ownership.
         </p>
       </section>
 
@@ -46,8 +48,10 @@ export default function TermsPage() {
         <p className="mt-2">
           TempGo is provided &ldquo;as is&rdquo; without warranties of
           uninterrupted delivery. Because messages are automatically deleted
-          after 7 days, you must not rely on TempGo as a permanent archive
-          for critical legal or financial records.
+          (2 hours for free temp mail, 7 days for private inboxes, 24 hours for
+          webhook requests, and upon first read for Secret Notes), you must not
+          rely on TempGo as a permanent archive for critical legal or financial
+          records.
         </p>
       </section>
     </LegalLayout>

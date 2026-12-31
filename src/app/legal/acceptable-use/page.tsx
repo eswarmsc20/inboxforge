@@ -2,7 +2,7 @@ import LegalLayout from "@/components/LegalLayout";
 
 export default function AcceptableUsePage() {
   return (
-    <LegalLayout title="Acceptable Use Policy (AUP)" updatedAt="December 2026">
+    <LegalLayout title="Acceptable Use Policy (AUP)" updatedAt="January 1, 2027">
       <section>
         <h2 className="text-base font-bold text-slate-900">
           1. Permitted Use Cases
@@ -35,8 +35,10 @@ export default function AcceptableUsePage() {
           3. Zero Tolerance for Abuse
         </h2>
         <p className="mt-2">
-          Fraud, phishing, identity theft, automated bot-farm account creation,
-          or bypassing third-party security controls will result in immediate,
+          Fraud, phishing, malware distribution, stolen-credential sharing via
+          Secret Notes, abusive request flooding against Webhook Tester
+          endpoints, identity theft, automated bot-farm account creation, or
+          bypassing third-party security controls will result in immediate,
           permanent account termination without refund and cooperation with
           lawful investigations where required.
         </p>

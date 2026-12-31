@@ -1,11 +1,20 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Bot, Mail, ShieldCheck, Zap } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bot,
+  Flame,
+  Mail,
+  ShieldCheck,
+  Webhook,
+  Zap,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About TempGo — Privacy-First Disposable Email & AI Agent MCP",
+  title: "About TempGo — Privacy-First Disposable Email, Secret Notes & Webhook Tester",
   description:
-    "Learn about TempGo (operated by Cynethra), our mission to provide safe receive-only disposable email, automated OTP extraction, and native MCP infrastructure.",
+    "Learn about TempGo (operated by Cynethra), providing receive-only disposable email, zero-knowledge burn-after-reading secret notes, developer webhook testing, OTP extraction, and native MCP infrastructure.",
   alternates: { canonical: "https://tempgo.app/about" },
 };
 
@@ -46,20 +55,21 @@ export default function AboutPage() {
             About TempGo
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Clean, Receive-Only Email Infrastructure for Humans &amp; AI Agents
+            Privacy &amp; Developer Utility Tools for Humans &amp; AI Agents
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             <strong>TempGo</strong> (operated by <strong>Cynethra</strong>) was
-            built to solve a simple everyday problem: receiving verification
-            codes, sign-up links, and QA staging emails shouldn&apos;t mean
-            exposing your real Gmail or paying enterprise prices.
+            built to solve everyday privacy and developer workflows cleanly:
+            receive-only temporary email for OTPs and QA staging, zero-knowledge
+            burn-after-reading secret notes, and an instant webhook inspector —
+            all without exposing your real Gmail or paying enterprise prices.
           </p>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
               <ShieldCheck className="h-5 w-5 text-emerald-600" />
               <h2 className="mt-3 text-sm font-bold text-slate-900">
-                Receive-Only Safety
+                Receive-Only Temp Email
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                 No outbound SMTP sending. Free addresses auto-delete after 2
@@ -67,7 +77,27 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-              <Zap className="h-5 w-5 text-blue-600" />
+              <Flame className="h-5 w-5 text-amber-600" />
+              <h2 className="mt-3 text-sm font-bold text-slate-900">
+                Zero-Knowledge Secret Notes
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Client-side AES-256-GCM encrypted links for sharing passwords
+                and API keys that self-destruct after one read.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+              <Webhook className="h-5 w-5 text-blue-600" />
+              <h2 className="mt-3 text-sm font-bold text-slate-900">
+                Webhook Inspector &amp; Tester
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Free debugging URLs to capture HTTP payloads, headers, and JSON
+                events with automatic 24-hour expiration.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+              <Zap className="h-5 w-5 text-sky-600" />
               <h2 className="mt-3 text-sm font-bold text-slate-900">
                 Built for Speed
               </h2>
@@ -76,14 +106,15 @@ export default function AboutPage() {
                 Supabase with automatic OTP extraction.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 sm:col-span-2">
               <Bot className="h-5 w-5 text-indigo-600" />
               <h2 className="mt-3 text-sm font-bold text-slate-900">
-                AI Agent Ready
+                AI Agent Ready (REST API + MCP)
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                 Native JSON-RPC MCP Server lets Claude, Cursor, and autonomous
-                workflows fetch verification codes safely.
+                workflows create isolated inboxes and fetch verification codes
+                safely.
               </p>
             </div>
           </div>
@@ -111,6 +142,18 @@ export default function AboutPage() {
             >
               Try Free Temp Mail
               <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/secret"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+            >
+              Try Secret Notes
+            </Link>
+            <Link
+              href="/webhook"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-300 bg-blue-50 px-5 py-2.5 text-xs font-bold text-blue-800 hover:bg-blue-100"
+            >
+              Try Webhook Tester
             </Link>
             <Link
               href="/guides"
