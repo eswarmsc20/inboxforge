@@ -45,6 +45,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@TempGo_Mail",
+    creator: "@TempGo_Mail",
     title: "TempGo (Temp Go) — Free Disposable Email + AI Agent MCP Server",
     description:
       "Free instant @tempgo.app temp email + private custom inboxes, auto OTP extraction & native MCP Server.",

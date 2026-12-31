@@ -31,6 +31,7 @@ export default function HomePage() {
               url: "https://tempgo.app",
               logo: "https://tempgo.app/logo.png",
               email: "support@tempgo.app",
+              sameAs: ["https://x.com/TempGo_Mail"],
             },
             {
               "@context": "https://schema.org",
@@ -490,6 +491,14 @@ export default function HomePage() {
             <Link href="/legal/refund" className="hover:text-slate-900">
               Refund Policy
             </Link>
+            <a
+              href="https://x.com/TempGo_Mail"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-900"
+            >
+              X (@TempGo_Mail)
+            </a>
           </div>
         </div>
       </footer>
