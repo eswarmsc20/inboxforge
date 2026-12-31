@@ -16,6 +16,7 @@
 
 ## Important Links
 - Homepage (Free Instant Temp Mail): https://tempgo.app
+- Zero-Knowledge Burn-After-Reading Secret Notes: https://tempgo.app/secret
 - Private Dashboard: https://tempgo.app/dashboard
 - Developer & Privacy Guides: https://tempgo.app/guides
 - REST API & MCP Server Docs: https://tempgo.app/api

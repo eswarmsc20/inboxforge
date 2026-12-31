@@ -84,6 +84,9 @@ export default function HomePage() {
             <a href="#pricing" className="transition hover:text-white">
               Pricing
             </a>
+            <Link href="/secret" className="transition hover:text-emerald-300">
+              Secret Notes
+            </Link>
             <Link href="/guides" className="transition hover:text-white">
               Guides
             </Link>
@@ -475,6 +478,9 @@ export default function HomePage() {
             </Link>
             <Link href="/alternatives" className="hover:text-slate-900">
               Compare
+            </Link>
+            <Link href="/secret" className="hover:text-slate-900">
+              Secret Notes
             </Link>
             <Link href="/api" className="hover:text-slate-900">
               API &amp; MCP

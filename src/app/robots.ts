@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/dashboard"],
+        disallow: ["/api/", "/dashboard", "/secret/"],
       },
       {
         userAgent: [
@@ -18,8 +18,8 @@ export default function robots(): MetadataRoute.Robots {
           "PerplexityBot",
           "ClaudeBot",
         ],
-        allow: ["/", "/guides/", "/legal/", "/llms.txt"],
-        disallow: ["/api/", "/dashboard"],
+        allow: ["/", "/guides/", "/legal/", "/secret", "/llms.txt"],
+        disallow: ["/api/", "/dashboard", "/secret/"],
       },
     ],
     sitemap: "https://tempgo.app/sitemap.xml",
