@@ -6,6 +6,9 @@ import {
   Clock,
   CheckCircle2,
   Lock,
+  Mail,
+  Flame,
+  ArrowRight,
 } from "lucide-react";
 import PublicTempMailBox from "@/components/PublicTempMailBox";
 import NewYearBanner from "@/components/NewYearBanner";
@@ -84,7 +87,11 @@ export default function HomePage() {
             <a href="#pricing" className="transition hover:text-white">
               Pricing
             </a>
-            <Link href="/secret" className="transition hover:text-emerald-300">
+            <Link
+              href="/secret"
+              className="inline-flex items-center gap-1.5 font-semibold text-emerald-300 transition hover:text-emerald-200"
+            >
+              <Flame className="h-3.5 w-3.5" />
               Secret Notes
             </Link>
             <Link href="/guides" className="transition hover:text-white">
@@ -115,6 +122,26 @@ export default function HomePage() {
       {/* Hero Section — Clean & Direct Instant Temp Mail Box */}
       <section className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-6 py-8">
+          {/* Quick Tool Switcher — Visible on both Mobile & Desktop */}
+          <div className="mb-5 flex justify-center">
+            <div className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white sm:px-4 sm:text-sm">
+                <Mail className="h-4 w-4 text-emerald-400" />
+                Temp Email
+              </span>
+              <Link
+                href="/secret"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 sm:px-4 sm:text-sm"
+              >
+                <Flame className="h-4 w-4 text-emerald-600" />
+                Secret Notes
+                <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                  New
+                </span>
+              </Link>
+            </div>
+          </div>
+
           <PublicTempMailBox />
         </div>
       </section>
@@ -184,6 +211,36 @@ export default function HomePage() {
             </p>
           </div>
         </div>
+
+        {/* Secret Notes Feature Highlight Card */}
+        <Link
+          href="/secret"
+          className="group mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 transition hover:border-emerald-300 hover:bg-emerald-50 sm:flex-row sm:items-center"
+        >
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <Flame className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-semibold text-slate-900">
+                  Zero-Knowledge Secret Notes
+                </h3>
+                <span className="rounded-full bg-emerald-600/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                  New
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-slate-600">
+                Share passwords, API keys, and private notes via AES-256-GCM
+                encrypted links that permanently self-destruct after one read.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition group-hover:bg-emerald-600">
+            Open Secret Notes
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
       </section>
 
       {/* How It Works */}
