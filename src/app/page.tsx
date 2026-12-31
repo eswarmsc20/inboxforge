@@ -8,6 +8,7 @@ import {
   Lock,
 } from "lucide-react";
 import PublicTempMailBox from "@/components/PublicTempMailBox";
+import NewYearBanner from "@/components/NewYearBanner";
 
 export default function HomePage() {
   return (
@@ -52,6 +53,8 @@ export default function HomePage() {
           ]),
         }}
       />
+      {/* Top Seasonal Greeting Banner (auto-hides after Jan 7, 2027) */}
+      <NewYearBanner />
       {/* Top Navbar — Sleek Dark Slate/Cement Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#111827] text-white shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
