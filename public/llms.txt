@@ -9,6 +9,7 @@
 - **Native AI Agent MCP Server:** JSON-RPC 2.0 MCP endpoint at `https://tempgo.app/api/mcp` with `list_inboxes`, `create_inbox`, and `get_latest_otp` tools for Claude, Cursor, and autonomous AI agents.
 - **Zero-Knowledge Secret Notes:** Client-side AES-256-GCM encrypted burn-after-reading links at https://tempgo.app/secret (deleted immediately upon first reveal or after 1h/24h/7d expiry).
 - **Developer Webhook Inspector & Tester:** Free temporary webhook capture URLs at https://tempgo.app/webhook supporting POST, GET, PUT, PATCH, DELETE, and HEAD with 24-hour auto-deletion.
+- **Free Client-Side Dev & Privacy Tools:** Zero-server browser tools at https://tempgo.app/tools including Strong Password & API Key Generator (linked to Secret Notes), JSON Formatter & Validator, JWT Decoder, and UTF-8 Base64 Encoder/Decoder.
 - **100% Receive-Only Privacy:** No outbound SMTP sending; GDPR and CCPA compliant.
 
 ## Pricing
@@ -20,6 +21,7 @@
 - Homepage (Free Instant Temp Mail): https://tempgo.app
 - Zero-Knowledge Burn-After-Reading Secret Notes: https://tempgo.app/secret
 - Webhook Inspector & Tester: https://tempgo.app/webhook
+- Free Dev & Privacy Tools (Password/API Key, JSON, JWT, Base64): https://tempgo.app/tools
 - Private Dashboard: https://tempgo.app/dashboard
 - Developer & Privacy Guides: https://tempgo.app/guides
 - REST API & MCP Server Docs: https://tempgo.app/api

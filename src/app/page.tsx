@@ -10,6 +10,7 @@ import {
   Flame,
   ArrowRight,
   Webhook,
+  Wrench,
 } from "lucide-react";
 import PublicTempMailBox from "@/components/PublicTempMailBox";
 import NewYearBanner from "@/components/NewYearBanner";
@@ -78,7 +79,7 @@ export default function HomePage() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+          <nav className="hidden items-center gap-5 text-sm font-medium text-slate-300 lg:flex xl:gap-6">
             <a href="#features" className="transition hover:text-white">
               Features
             </a>
@@ -101,6 +102,13 @@ export default function HomePage() {
             >
               <Webhook className="h-3.5 w-3.5" />
               Webhook
+            </Link>
+            <Link
+              href="/tools"
+              className="inline-flex items-center gap-1.5 font-semibold text-indigo-300 transition hover:text-indigo-200"
+            >
+              <Wrench className="h-3.5 w-3.5" />
+              Tools
             </Link>
             <Link href="/guides" className="transition hover:text-white">
               Guides
@@ -149,8 +157,15 @@ export default function HomePage() {
                 className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 sm:px-4 sm:text-sm"
               >
                 <Webhook className="h-4 w-4 text-blue-600" />
-                Webhook Tester
-                <span className="rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-700">
+                Webhook
+              </Link>
+              <Link
+                href="/tools"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-700 sm:px-4 sm:text-sm"
+              >
+                <Wrench className="h-4 w-4 text-indigo-600" />
+                Dev Tools
+                <span className="rounded-full bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-indigo-700">
                   New
                 </span>
               </Link>
@@ -282,6 +297,36 @@ export default function HomePage() {
             </span>
           </Link>
         </div>
+
+        {/* Client-Side Dev Tools Suite Highlight Banner */}
+        <Link
+          href="/tools"
+          className="group mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-6 transition hover:border-indigo-300 hover:bg-indigo-50 sm:flex-row sm:items-center"
+        >
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
+              <Wrench className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="font-semibold text-slate-900">
+                  Free Client-Side Dev &amp; Privacy Tools
+                </h3>
+                <span className="rounded-full bg-indigo-600/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-indigo-700">
+                  New
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-slate-600">
+                Password &amp; API Key Generator (with 1-click Secret Link sharing),
+                JSON Formatter, JWT Decoder &amp; Base64 Encoder — 100% in your browser.
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition group-hover:bg-indigo-600">
+            Open Dev Tools
+            <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </Link>
       </section>
 
       {/* How It Works */}
@@ -582,6 +627,9 @@ export default function HomePage() {
             </Link>
             <Link href="/webhook" className="hover:text-slate-900">
               Webhook Tester
+            </Link>
+            <Link href="/tools" className="hover:text-slate-900">
+              Dev Tools
             </Link>
             <Link href="/api" className="hover:text-slate-900">
               API &amp; MCP

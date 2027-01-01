@@ -16,6 +16,7 @@ import {
   ArrowLeft,
   Flame,
   Mail,
+  Wrench,
 } from "lucide-react";
 
 type CapturedRequest = {
@@ -252,6 +253,13 @@ export default function WebhookInspectorClient() {
             >
               <Flame className="h-4 w-4" />
               Secret Notes
+            </Link>
+            <Link
+              href="/tools"
+              className="hidden items-center gap-1.5 text-slate-300 transition hover:text-indigo-300 sm:inline-flex"
+            >
+              <Wrench className="h-4 w-4" />
+              Dev Tools
             </Link>
             <Link
               href="/"

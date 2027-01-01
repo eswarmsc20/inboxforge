@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Lock,
@@ -30,6 +30,19 @@ export default function SecretCreatorClient() {
   const [shareUrl, setShareUrl] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
   const [copied, setCopied] = useState(false);
+
+  // Securely accept pre-filled password/API key from /tools without sending it in the URL
+  useEffect(() => {
+    try {
+      const prefill = window.sessionStorage.getItem("tempgo_prefill_secret");
+      if (prefill) {
+        setText(prefill);
+        window.sessionStorage.removeItem("tempgo_prefill_secret");
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,6 +135,12 @@ export default function SecretCreatorClient() {
             >
               <Webhook className="h-4 w-4" />
               Webhook Tester
+            </Link>
+            <Link
+              href="/tools"
+              className="hidden items-center gap-1.5 text-slate-300 hover:text-indigo-300 sm:inline-flex"
+            >
+              Dev Tools
             </Link>
             <Link
               href="/dashboard"
