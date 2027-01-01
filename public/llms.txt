@@ -32,6 +32,9 @@
 - Guide — Test OTP Emails in Cypress and Selenium: https://tempgo.app/guides/automate-otp-email-testing-cypress-selenium
 - Guide — Give AI Agents a Private Email Inbox with MCP: https://tempgo.app/guides/give-ai-agents-private-email-inbox-mcp
 - Guide — Connect TempGo MCP Server to Cursor & Claude Desktop: https://tempgo.app/guides/connect-tempgo-mcp-server-cursor-claude-desktop
+- Guide — Share Passwords & .env Secrets Safely with One-Time Links: https://tempgo.app/guides/share-passwords-env-secrets-safely-one-time-links
+- Guide — Free Webhook Testing (Stripe, Razorpay, Dodo, GitHub): https://tempgo.app/guides/test-stripe-razorpay-github-webhooks-free
+- Guide — Decode JWT, Format JSON & Generate API Keys Locally: https://tempgo.app/guides/decode-jwt-format-json-generate-api-keys-locally
 - Privacy Policy: https://tempgo.app/legal/privacy
 - Terms of Service: https://tempgo.app/legal/terms
 - Support Contact: support@tempgo.app

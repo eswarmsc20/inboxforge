@@ -249,6 +249,121 @@ def wait_for_otp(address, timeout_sec=30):
       },
     ],
   },
+  {
+    slug: "share-passwords-env-secrets-safely-one-time-links",
+    title: "How to Share Passwords, API Keys & .env Secrets Safely with One-Time Encrypted Links",
+    description:
+      "Stop pasting passwords in WhatsApp, Slack, or email. Learn how zero-knowledge AES-256-GCM burn-after-reading links protect credentials and auto-destroy after one view.",
+    category: "Security & Privacy",
+    readTime: "4 min read",
+    publishedAt: "2027-01-01",
+    sections: [
+      {
+        heading: "Why Pasting Passwords in Chat or Email Is Risky",
+        body: [
+          "When you send a database password, API key, or .env snippet through Slack, WhatsApp, or Gmail, that secret remains permanently searchable in message histories, backups, notification previews, and linked devices.",
+          "If a teammate's chat account is compromised months later, old credentials are the first thing attackers search for.",
+        ],
+      },
+      {
+        heading: "How Zero-Knowledge Burn-After-Reading Works",
+        body: [
+          "TempGo Secret Notes (https://tempgo.app/secret) encrypts your message directly inside your browser using the Web Crypto API (AES-256-GCM) before any network request is made.",
+          "Only the encrypted ciphertext and initialization vector (IV) are stored on the server. The decryption key stays solely inside the URL #fragment, which browsers never send over HTTP to the server.",
+        ],
+      },
+      {
+        heading: "Bot-Safe Confirmation & Atomic Self-Destruct",
+        body: [
+          "Many one-time link tools accidentally get destroyed by Slack, WhatsApp, or X link-preview crawlers fetching the URL before the recipient clicks it.",
+          "TempGo avoids this with a read-only peek check first. The encrypted note is atomically deleted from the database only when a human recipient explicitly clicks Reveal Secret (Destroy Forever) — or automatically after your chosen expiration (1 hour, 24 hours, or 7 days).",
+        ],
+      },
+      {
+        heading: "Best Practice: Pair with TempGo Password Generator",
+        body: [
+          "Need to create a fresh staging password or secret token and hand it off immediately? Generate it locally inside TempGo Dev Tools (https://tempgo.app/tools) and click Share via Secret Link — it transfers directly inside your browser without touching any server logs.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "test-stripe-razorpay-github-webhooks-free",
+    title: "Free Webhook Testing Guide: Inspect Stripe, Razorpay, Dodo & GitHub Webhooks Live",
+    description:
+      "Learn how to capture, inspect, and debug incoming HTTP POST, GET, PUT, PATCH, and DELETE webhook payloads and signature headers in real time using TempGo.",
+    category: "Developer Tools",
+    readTime: "4 min read",
+    publishedAt: "2027-01-01",
+    sections: [
+      {
+        heading: "Why Webhook Debugging Is Tricky Locally",
+        body: [
+          "Third-party services like Stripe, Razorpay, Dodo Payments, and GitHub cannot send webhook events directly to localhost unless you configure a tunnel. Even then, inspecting raw JSON payloads, query parameters, and signature headers quickly requires a clean capture inbox.",
+        ],
+      },
+      {
+        heading: "Step 1: Get an Instant Webhook Capture URL",
+        body: [
+          "Visit https://tempgo.app/webhook to receive a unique temporary endpoint (https://tempgo.app/api/hook/<uuid>) with zero sign-up. It accepts POST, GET, PUT, PATCH, DELETE, and HEAD requests with full CORS support.",
+          "Your inspector view polls a separate read-only endpoint every 5 seconds so refreshing the dashboard never pollutes your captured webhook list.",
+        ],
+      },
+      {
+        heading: "Step 2: Send a Quick Test Payload with curl",
+        body: [
+          "You can click Send Test Event directly in the UI or test from your terminal using curl:",
+        ],
+        code: `curl -X POST "https://tempgo.app/api/hook/YOUR_ENDPOINT_UUID" \\
+  -H "Content-Type: application/json" \\
+  -H "X-Webhook-Signature: sha256=demo1234" \\
+  -d '{"event":"payment.succeeded","amount":900,"currency":"USD"}'`,
+      },
+      {
+        heading: "Built-In Safety & 24-Hour Auto-Cleanup",
+        body: [
+          "To keep debugging clean and private, sensitive browser cookies and internal proxy tokens are stripped automatically before storage. Payloads are capped at 32 KB (latest 50 requests per endpoint) and permanently auto-deleted after 24 hours — or instantly when you click Clear.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "decode-jwt-format-json-generate-api-keys-locally",
+    title: "How to Decode JWT Tokens, Format JSON & Generate API Keys Safely in Your Browser",
+    description:
+      "Why client-side browser utilities matter for developer security — inspect JWT expiry claims, validate webhook JSON, encode Base64, and create high-entropy API keys with zero server uploads.",
+    category: "Developer Tools",
+    readTime: "3 min read",
+    publishedAt: "2027-01-01",
+    sections: [
+      {
+        heading: "Never Paste Real Secrets Into Server-Side Converters",
+        body: [
+          "Developers routinely search online for a quick JSON formatter, Base64 decoder, or JWT debugger during incident response. Unfortunately, some tools send your pasted payload to remote backend servers where it can be logged or retained.",
+          "TempGo Dev & Privacy Tools (https://tempgo.app/tools) runs 100% client-side inside your browser using native Web APIs — zero text is transmitted over the network.",
+        ],
+      },
+      {
+        heading: "Inspecting JWT Claims & Expiration (exp)",
+        body: [
+          "Paste any three-part JSON Web Token (header.payload.signature) into the JWT Decoder tab to view formatted Header and Payload JSON immediately, along with human-readable iat (Issued At) and exp (Expires At) timestamps and an EXPIRED / NOT EXPIRED badge.",
+          "Remember that decoding a JWT reveals its readable Base64URL claims only — always verify cryptographic signatures on your backend server.",
+        ],
+      },
+      {
+        heading: "Generating Cryptographically Strong Passwords & API Keys",
+        body: [
+          "Use the Password & API Key Generator tab to create random passwords or prefixed secret tokens (such as sk_live_, tgo_, or whsec_) powered by window.crypto.getRandomValues(). Check the live entropy estimate (bits) and click Share via Secret Link whenever you need to pass a generated key securely to a teammate.",
+        ],
+      },
+      {
+        heading: "Formatting JSON & Converting UTF-8 Base64",
+        body: [
+          "Validate and pretty-print raw API or webhook JSON with instant syntax error detection, minify payloads for curl commands, or convert UTF-8 text safely between standard and URL-safe Base64 encoding — all inside one lightweight page.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
