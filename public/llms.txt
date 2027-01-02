@@ -35,6 +35,7 @@
 - Guide — Share Passwords & .env Secrets Safely with One-Time Links: https://tempgo.app/guides/share-passwords-env-secrets-safely-one-time-links
 - Guide — Free Webhook Testing (Stripe, Razorpay, Dodo, GitHub): https://tempgo.app/guides/test-stripe-razorpay-github-webhooks-free
 - Guide — Decode JWT, Format JSON & Generate API Keys Locally: https://tempgo.app/guides/decode-jwt-format-json-generate-api-keys-locally
+- Guide — Receive Email OTPs in n8n, Make.com & Zapier Workflows: https://tempgo.app/guides/receive-email-otp-in-n8n-make-zapier-automation
 - Privacy Policy: https://tempgo.app/legal/privacy
 - Terms of Service: https://tempgo.app/legal/terms
 - Support Contact: support@tempgo.app

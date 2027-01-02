@@ -364,6 +364,56 @@ def wait_for_otp(address, timeout_sec=30):
       },
     ],
   },
+  {
+    slug: "receive-email-otp-in-n8n-make-zapier-automation",
+    title: "How to Receive Email Verification Codes (OTPs) in n8n, Make.com & Zapier Workflows",
+    description:
+      "Connect automated n8n, Make.com, or Zapier workflows to an isolated receive-only TempGo inbox and Webhook Tester without risking your personal Gmail.",
+    category: "Automation & AI",
+    readTime: "4 min read",
+    publishedAt: "2027-01-02",
+    sections: [
+      {
+        heading: "Why Automation Builders Avoid Connecting Personal Gmail",
+        body: [
+          "When building automated sign-up tests, SaaS onboarding monitors, or AI workflows in n8n, Make.com, or Zapier, giving an automation tool OAuth access to your personal Gmail exposes every private email you own.",
+          "Using an isolated, strictly receive-only @tempgo.app address keeps your workflow sandboxed, automatically deletes old test emails, and extracts verification codes cleanly as JSON.",
+        ],
+      },
+      {
+        heading: "Step 1: Choose a Randomized Sandbox Address",
+        body: [
+          "For quick zero-auth automations and staging tests, pick a randomized tgo- prefix address such as tgo-n8n-demo@tempgo.app. Incoming emails are automatically deleted after 2 hours.",
+          "For persistent team-isolated custom aliases (7-day retention), sign in to https://tempgo.app/dashboard.",
+        ],
+      },
+      {
+        heading: "Step 2: Fetch the Latest OTP in an n8n HTTP Request Node",
+        body: [
+          "In n8n (or Make.com HTTP module / Zapier Webhooks), trigger your staging verification email to that tgo-*@tempgo.app address and then poll the public JSON endpoint:",
+        ],
+        code: `GET https://tempgo.app/api/public-inbox?address=tgo-n8n-demo@tempgo.app
+
+// Example response JSON:
+// {
+//   "address": "tgo-n8n-demo@tempgo.app",
+//   "messages": [{ "subject": "Your code", "otpCode": "482910", ... }]
+// }`,
+      },
+      {
+        heading: "Step 3: Debug Outbound n8n / Zapier Webhooks Live",
+        body: [
+          "Before connecting production endpoints, point your workflow's HTTP POST or Webhook node to a free capture URL at https://tempgo.app/webhook to inspect the exact JSON body, query parameters, and headers live (auto-deletes after 24 hours).",
+        ],
+      },
+      {
+        heading: "Best Practices & Safety",
+        body: [
+          "Never use disposable or automated test inboxes for banking, cryptocurrency, government, or healthcare accounts. Keep TempGo strictly for QA staging, sandbox automations, and AI agent workflows (or connect directly via the native MCP server at https://tempgo.app/api/mcp).",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
